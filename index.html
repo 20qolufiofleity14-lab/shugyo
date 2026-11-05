@@ -7500,6 +7500,9 @@ function activeDays(){
   (S.days||[]).forEach(d=>{const k=isoOf(d);if(k)set.add(k)});
   (H.days||[]).forEach(d=>{const k=isoOf(d);if(k)set.add(k)});
   for(const k in S.log)if(S.log[k].a>0)set.add(k);
+  /* アカデミーのお休みチケットを使った日も、巻物の連続日数をつなぐ */
+  try{const w=JSON.parse(localStorage.getItem("lab_wallet_v1")||"{}");
+    for(const k in (w.freeze||{}))if(w.freeze[k]){const kk=isoOf(k);if(kk)set.add(kk)}}catch(e){}
   return set;
 }
 function streakDays(){
