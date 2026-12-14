@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="巻物読本">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>巻物読本 ― 小児内分泌</title>
+<script>
+/* 色と文字の大きさは描画前に決める（チラつき防止） */
+(function(){var p={};try{p=JSON.parse(localStorage.getItem("yomu_v1")||"{}")}catch(e){}
+document.documentElement.setAttribute("data-th",p.th||"light");
+document.documentElement.style.setProperty("--fs",(p.fs||16)+"px");})();
+</script>
+<style>
+:root{
+  --bg:#FBFAF7;--card:#FFFFFF;--ink:#1E2430;--sub:#6B7280;--line:#E7E3DA;--soft:#F3F0E8;
+  --acc:#B4372E;--acc2:#1F4E8C;--ans:#0F5132;--ansbg:#EAF5EE;--case:#F6F1E4;--mark:#FFE58A;
+  --fs:16px;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+}
+html[data-th="dark"]{
+  --bg:#12161F;--card:#1A1F2B;--ink:#E6E4DE;--sub:#9AA3B2;--line:#2A3142;--soft:#222839;
+  --acc:#E07A6E;--acc2:#8DB4F0;--ans:#9BE0B4;--ansbg:#163024;--case:#262A22;--mark:#6B5A12;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);font-size:var(--fs);line-height:1.8;-webkit-text-size-adjust:100%;
+  padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:var(--acc2)}
+
+/* 上の帯：検索はいつでも出せる */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.barrow{display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto}
+.brand{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.08em;white-space:nowrap}
+.brand small{color:var(--acc);font-size:11px;margin-left:4px;letter-spacing:.1em}
+.sbox{flex:1;position:relative}
+.sbox input{width:100%;font-size:16px;padding:9px 34px 9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);outline:none}
+.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.sbox input:focus{border-color:var(--acc2)}
+.sbox .x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;
+  color:var(--sub);display:none}
+.sbox.has .x{display:block}
+.ib{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:var(--card);font-size:15px;flex:none}
+.crumb{max-width:1180px;margin:6px auto 0;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.main{min-width:0}
+.side{display:none}
+
+/* ホーム */
+.h1{font-family:var(--serif);font-size:1.45em;margin:10px 2px 2px;letter-spacing:.06em}
+.lead{color:var(--sub);font-size:.88em;margin:0 2px 14px}
+.cont{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);
+  border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.cont .t{font-size:.78em;color:var(--acc);font-weight:700;letter-spacing:.1em}
+.cont .n{font-weight:600}
+.grp{font-size:.8em;color:var(--sub);letter-spacing:.12em;margin:22px 2px 8px;font-weight:700}
+.toc{display:grid;grid-template-columns:1fr;gap:8px}
+.vol{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px}
+.vol .no{font-family:var(--serif);color:var(--acc);font-weight:700;min-width:2.6em;font-size:.95em}
+.vol .nm{flex:1;font-weight:600;line-height:1.45}
+.vol .ct{color:var(--sub);font-size:.8em;white-space:nowrap}
+.vol.sum .no{color:var(--acc2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.8em;line-height:1.5}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .c{opacity:.6;margin-left:3px}
+
+/* 巻のページ */
+.voltitle{font-family:var(--serif);font-size:1.5em;line-height:1.4;margin:8px 0 4px;letter-spacing:.04em}
+.voltitle small{display:block;font-size:.55em;color:var(--acc);letter-spacing:.2em}
+.chaps{margin:10px 0 6px}
+.chap{scroll-margin-top:110px}
+.chaph{position:sticky;top:var(--barh,64px);z-index:5;background:var(--bg);margin:26px -14px 6px;padding:8px 14px;
+  border-bottom:2px solid var(--ink);font-family:var(--serif);font-weight:700;font-size:1.12em;display:flex;align-items:baseline;gap:8px}
+.chaph .n{color:var(--sub);font-family:var(--sans);font-weight:400;font-size:.68em}
+.srch{font-size:.75em;color:var(--sub);letter-spacing:.12em;margin:18px 0 4px;font-weight:700}
+.it{padding:14px 0 16px;border-bottom:1px solid var(--line);scroll-margin-top:120px;position:relative}
+.it.flash{animation:fl 2.2s ease-out}
+@keyframes fl{0%{background:var(--mark)}100%{background:transparent}}
+.case{background:var(--case);border-radius:8px;padding:9px 12px;font-size:.92em;margin:0 0 8px}
+.case:before{content:"症例 ";color:var(--acc);font-weight:700;font-size:.85em}
+.qq{font-weight:700;line-height:1.6;padding-right:34px}
+.aa{background:var(--ansbg);color:var(--ans);border-radius:8px;padding:7px 11px;margin:7px 0 9px;font-weight:600;line-height:1.65}
+.aa:before{content:"答 ";font-weight:800;opacity:.8}
+.ee p{margin:0 0 .55em}
+.ee p:last-child{margin-bottom:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:.74em;color:var(--sub)}
+.tag{border:1px solid var(--line);border-radius:5px;padding:0 6px;line-height:1.7}
+.tag.weak{border-color:var(--acc);color:var(--acc)}
+.tag.ok{border-color:var(--ans);color:var(--ans)}
+.star{position:absolute;right:0;top:10px;width:34px;height:34px;font-size:19px;color:var(--line);display:flex;align-items:center;justify-content:center}
+.star.on{color:#E0A100}
+.oth{margin-top:6px;font-size:.8em;color:var(--sub)}
+.oth summary{cursor:pointer;list-style:none;display:inline-block}
+.oth summary::-webkit-details-marker{display:none}
+.oth ul{margin:4px 0 0;padding-left:1.2em}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.nav2{display:flex;gap:8px;margin:26px 0 0}
+.nav2 button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;font-size:.85em}
+.nav2 small{display:block;color:var(--sub)}
+.empty{color:var(--sub);text-align:center;padding:40px 10px}
+
+/* 巻物の「まとめ」をそのまま読む */
+.fuda{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin:0 0 14px}
+.scrolltitle{font-family:var(--serif);font-weight:700;font-size:1.08em;margin-bottom:8px;color:var(--acc)}
+.fuda .exp{font-size:.94em;line-height:1.85}
+.kv{display:flex;gap:11px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:.92em}
+.kv:last-child{border-bottom:0}
+.kv .k{flex:none;width:7.5em;color:var(--acc2);font-weight:700}
+.kv .v{flex:1;line-height:1.7}
+.fuda details{margin:8px 0;border-bottom:1px dotted var(--line);padding-bottom:6px}
+.fuda summary{cursor:pointer;font-weight:600;list-style:none}
+.fuda summary::-webkit-details-marker{display:none}
+.fuda summary:before{content:"▸ ";color:var(--acc)}
+.fuda details[open] summary:before{content:"▾ "}
+.ccsbody{font-size:.9em;line-height:1.75}
+.ccsbody table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92em}
+.ccsbody th,.ccsbody td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.ccsbody th{background:var(--soft);white-space:nowrap}
+.ccsbody ul{margin:6px 0;padding-left:1.2em}
+.tblwrap{overflow-x:auto}
+.fuda svg{max-width:560px;margin:0 auto;background:#141F35;border-radius:10px}
+.fuda .eyebrow{display:none}
+
+/* 検索結果 */
+.res{margin-top:4px}
+.rcount{font-size:.8em;color:var(--sub);margin:10px 2px}
+.hit{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 8px}
+.hit .q{font-weight:700;line-height:1.55;font-size:.95em}
+.hit .a{color:var(--ans);font-weight:600;font-size:.9em;margin-top:3px}
+.hit .e{color:var(--sub);font-size:.84em;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hit .w{font-size:.72em;color:var(--acc);margin-top:5px}
+
+/* 下の操作帯 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}
+.dock button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--sub);padding:3px 0;line-height:1.3}
+.dock button i{font-style:normal;font-size:19px;line-height:1.25;color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:none}
+.sheet.on{display:block}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;
+  padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:4px 2px 10px;font-family:var(--serif);font-size:1.05em}
+.tocl button{display:block;width:100%;text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);font-size:.92em}
+.tocl button.cur{color:var(--acc);font-weight:700}
+.tocl .n{color:var(--sub);font-size:.8em;margin-left:6px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:.92em}
+.seg{display:flex;gap:4px}
+.seg button{border:1px solid var(--line);border-radius:8px;padding:4px 11px;background:var(--card)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.load{padding:60px 10px;text-align:center;color:var(--sub)}
+
+@media (max-width:599px){.kv{flex-direction:column;gap:1px}.kv .k{width:auto}}
+/* PC：左に目次、右に本文 */
+@media (min-width:1000px){
+  .wrap{display:grid;grid-template-columns:270px 1fr;gap:28px;padding-top:18px}
+  .side{display:block;position:sticky;top:calc(var(--barh,64px) + 12px);align-self:start;max-height:calc(100vh - var(--barh,64px) - 24px);overflow:auto;
+    font-size:13.5px;padding-right:6px}
+  .side .tocl button{padding:6px 6px;font-size:13.5px}
+  .side h4{font-size:11px;color:var(--sub);letter-spacing:.14em;margin:14px 0 4px}
+  .main{max-width:760px}
+  .toc{grid-template-columns:1fr 1fr}
+  .dock{display:none}
+  body{padding-bottom:0}
+  .chaph{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <div class="barrow">
+    <button class="brand" onclick="go('')">巻物読本<small>小児内分泌</small></button>
+    <div class="sbox" id="sbox">
+      <input id="q" type="search" placeholder="病名・数値・薬・検査で引く" autocomplete="off" enterkeyhint="search">
+      <button class="x" onclick="clearQ()" aria-label="消す">✕</button>
+    </div>
+  </div>
+  <div class="crumb" id="crumb"></div>
+</div>
+<div class="wrap">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"><div class="load">巻物を開いています…</div></main>
+</div>
+<nav class="dock">
+  <button onclick="go('')"><i>⌂</i>目次</button>
+  <button onclick="openToc()"><i>☰</i>この巻の章</button>
+  <button onclick="focusQ()"><i>⌕</i>引く</button>
+  <button onclick="go('bm')"><i>★</i>しおり</button>
+  <button onclick="openSet()"><i>Aa</i>表示</button>
+</nav>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="pn" id="sheetpn"></div></div>
+
+<script>
+/* ═══ 巻物読本 ═══
+   修行巻物（index.html）の問題と解説を、そのまま本の形に組み直して読むためのページ。
+   データは毎回 index.html から読む（問題を足せば読本にも自動で載る）。
+   切り出し方はアカデミーの「今日の巻物5問」と同じ：「const Q=[」〜「\n];」など。 */
+const PKEY="yomu_v1";
+let P={};try{P=JSON.parse(localStorage.getItem(PKEY)||"{}")}catch(e){}
+P.bm=P.bm||[];P.fs=P.fs||16;P.th=P.th||"light";P.src=P.src||"all";P.weak=!!P.weak;
+function saveP(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
+
+let Q=[],CATS={},VOLS=[],SRCS=[],BYID={},SUMS={},READY=false;
+const SRCSHORT={tano:"たのしく",gaku:"内分泌学",chiryo:"治療",ccs:"がん経験者",cog:"COG",anch:"抗がん剤"};
+const GROUPS=[
+  {n:"本編（小児内分泌学・治療・たのしく学ぶ）",f:v=>!v.src},
+  {n:"小児がん経験者の内分泌フォロー",f:v=>v.src==="ccs"},
+  {n:"抗がん剤と内分泌",f:v=>v.src==="anch"}
+];
+/* 巻物タブの「まとめ」（data-sec）と巻の対応。ccs・drug・map は単独のまとめページ */
+const SUMPAGES=[["map","総図 ― 軸の全体像と壊れる場所"],["ccs","小児がん経験者 ― 数と基準・時期別"],["drug","抗がん剤 ― 早見表"]];
+
+const DASH=/[‐‑‒–—―−－]/g;
+const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(DASH,"-");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function cut(src,start,end){const i=src.indexOf(start);if(i<0)throw new Error("no "+start);const j=src.indexOf(end,i);return src.slice(i,j+end.length)}
+
+async function getSrc(){
+  const url="./index.html";
+  let txt=null;
+  try{
+    const r=await fetch(url,{cache:"no-cache"});
+    if(r.ok){txt=await r.text();
+      try{if(window.caches){const c=await caches.open("yomu-data");await c.put(url,new Response(txt,{headers:{"Content-Type":"text/html"}}))}}catch(e){}}
+  }catch(e){}
+  if(!txt&&window.caches){try{const c=await caches.open("yomu-data");const r=await c.match(url);if(r)txt=await r.text()}catch(e){}}
+  if(!txt)throw new Error("offline");
+  return txt;
+}
+async function boot(){
+  let src;
+  try{src=await getSrc()}catch(e){document.getElementById("main").innerHTML='<div class="load">巻物を読めませんでした。電波のある所でもう一度開いてください。</div>';return}
+  const code=[cut(src,"const CATS={","\n};"),cut(src,"const Q=[","\n];"),cut(src,"const SRCS=[","\n];"),cut(src,"const VOLS=[","\n];")].join("\n");
+  const o=new Function(code+"\nreturn {CATS,Q,SRCS,VOLS};")();
+  CATS=o.CATS;SRCS=o.SRCS;VOLS=o.VOLS;Q=o.Q;
+  /* id の振り方は巻物本体と同じ（巻ごとの連番）。しおりや巻物の記録と同じ id になる */
+  const ctr={};Q.forEach(q=>{const b=q.bk||"growth";q.bk=b;q.src=q.src||"tano";
+    if(!q.id){ctr[b]=(ctr[b]||0)+1;q.id=b+"-"+String(ctr[b]).padStart(3,"0")}});
+  Q.forEach(q=>{BYID[q.id]=q;q._s=norm(q.q+" "+(q.v||"")+" "+q.o[q.a]+" "+(q.e||"")+" "+(q.r||"")+" "+(CATS[q.c]||""))});
+  /* まとめ（巻物タブ）を取り出す */
+  try{
+    const i=src.indexOf('<section class="view" id="v-scroll">'),j=src.indexOf("</section>",i);
+    const d=document.createElement("div");d.innerHTML=src.slice(i,j+10);
+    d.querySelectorAll(".fuda[data-sec]").forEach(f=>{(SUMS[f.dataset.sec]=SUMS[f.dataset.sec]||[]).push(f.outerHTML)});
+  }catch(e){}
+  READY=true;route();
+}
+
+/* 巻物で解いた記録（苦手・封印）を読む。書き換えはしない */
+function card(id){try{if(!card.S)card.S=JSON.parse(localStorage.getItem("shugyo_endo_v2")||"{}");return (card.S.cards||{})[id]}catch(e){return null}}
+function isWeak(id){const c=card(id);return !!(c&&c.seen>0&&(c.ok<c.seen||c.box===0))}
+function stTag(id){const c=card(id);if(!c||!c.seen)return"";if(isWeak(id))return'<span class="tag weak">苦手</span>';if(c.box>=3)return'<span class="tag ok">封印</span>';return""}
+
+function srcOk(q){return P.src==="all"||q.src===P.src}
+function visible(q){return srcOk(q)&&(!P.weak||isWeak(q.id))}
+function volItems(k){return Q.filter(q=>q.bk===k&&visible(q))}
+function volName(v){return(v.src?"":"巻の")+v.no+"　"+v.n}
+
+/* 解説を読みやすく：長い文は2文ずつの段落に */
+function paras(t){
+  t=String(t||"").trim();if(!t)return"";
+  const s=t.match(/[^。]+。?/g)||[t];
+  if(t.length<110)return"<p>"+hlx(t)+"</p>";
+  const out=[];for(let i=0;i<s.length;i+=2)out.push(s.slice(i,i+2).join(""));
+  return out.map(x=>"<p>"+hlx(x)+"</p>").join("");
+}
+let HL=[];
+function hlx(s){s=esc(s);if(!HL.length)return s;
+  HL.forEach(w=>{const ew=esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/[-‐‑‒–—―−－]/g,"[-‐‑‒–—―−－]");s=s.replace(new RegExp("("+ew+")","gi"),"<mark>$1</mark>")});return s}
+function qText(q){return String(q.q).replace(/[。．]$/,"")}
+
+function itemHTML(q){
+  const on=P.bm.includes(q.id);
+  const others=q.o.filter((_,i)=>i!==q.a);
+  return '<article class="it" id="i-'+q.id+'">'+
+    '<button class="star'+(on?" on":"")+'" onclick="toggleBm(\''+q.id+'\',this)" aria-label="しおり">'+(on?"★":"☆")+'</button>'+
+    (q.v?'<div class="case">'+hlx(q.v)+'</div>':'')+
+    '<div class="qq">'+hlx(qText(q))+'</div>'+
+    '<div class="aa">'+hlx(q.o[q.a])+'</div>'+
+    '<div class="ee">'+paras(q.e)+'</div>'+
+    '<details class="oth"><summary>ほかの選択肢（誤り）を見る</summary><ul>'+others.map(x=>"<li>"+hlx(x)+"</li>").join("")+'</ul></details>'+
+    '<div class="meta"><span class="tag">'+esc(SRCSHORT[q.src]||q.src)+'</span>'+(q.r?'<span>'+esc(q.r)+'</span>':'')+stTag(q.id)+'</div>'+
+  '</article>';
+}
+
+/* ─── 画面 ─── */
+function go(h){location.hash=h?"#"+h:"#";if(!h)route()}
+window.addEventListener("hashchange",route);
+let curVol=null;
+function route(){
+  if(!READY)return;
+  const h=decodeURIComponent(location.hash.replace(/^#/,""));
+  closeSheet();
+  const q=document.getElementById("q").value.trim();
+  if(h.startsWith("v/")){const [ ,k,id]=h.split("/");showVol(k,id);}
+  else if(h.startsWith("s/")){const a=h.slice(2).split("/");showSum(a[0],a.slice(1).join("/"));}
+  else if(h==="bm"){showBm();}
+  else if(q){showSearch(q);}
+  else showHome();
+  renderSide();
+}
+function setCrumb(html){document.getElementById("crumb").innerHTML=html||"";measureBar()}
+function measureBar(){document.documentElement.style.setProperty("--barh",document.getElementById("bar").offsetHeight+"px")}
+
+function srcChips(){
+  const cnt={all:Q.length};Q.forEach(q=>cnt[q.src]=(cnt[q.src]||0)+1);
+  const list=[["all","すべて"]].concat(SRCS.map(s=>[s.k,s.n]));
+  return '<div class="chips">'+list.map(([k,n])=>'<button class="chip'+(P.src===k?" on":"")+'" onclick="setSrc(\''+k+'\')">'+esc(n)+'<span class="c">'+(cnt[k]||0)+'</span></button>').join("")+
+    '<button class="chip'+(P.weak?" on":"")+'" onclick="P.weak=!P.weak;saveP();route()">苦手だけ</button></div>';
+}
+function setSrc(k){P.src=k;saveP();route()}
+
+function showHome(){
+  curVol=null;HL=[];
+  setCrumb("");
+  let g='<div class="h1">巻物読本</div><div class="lead">修行巻物の全'+Q.length+'問を、問いと答えと解説の「本」として読む。上の欄で病名や数値から引ける。</div>';
+  if(P.last&&BYID[P.last]){const q=BYID[P.last],v=VOLS.find(x=>x.k===q.bk);
+    g+='<button class="cont" onclick="go(\'v/'+q.bk+'/'+q.id+'\')"><div class="t">つづきから</div><div class="n">'+esc(v?volName(v):"")+'</div><div style="font-size:.85em;color:var(--sub)">'+esc(CATS[q.c]||"")+' ― '+esc(qText(q)).slice(0,40)+'</div></button>';}
+  g+='<div class="grp">出典でしぼる</div>'+srcChips();
+  GROUPS.forEach((G,gi)=>{
+    const vs=VOLS.filter(v=>v.ready&&G.f(v));
+    g+='<div class="grp">'+esc(G.n)+'</div><div class="toc">';
+    if(gi===0)g+='<button class="vol sum" onclick="go(\'s/map\')"><span class="no">総図</span><span class="nm">軸の全体像と壊れる場所の型</span><span class="ct">図</span></button>';
+    if(gi===1)g+='<button class="vol sum" onclick="go(\'s/ccs\')"><span class="no">早見</span><span class="nm">数と基準・時期別とフォロー</span><span class="ct">表</span></button>';
+    if(gi===2)g+='<button class="vol sum" onclick="go(\'s/drug\')"><span class="no">早見</span><span class="nm">略語・商品名／系統／閾値</span><span class="ct">表</span></button>';
+    vs.forEach(v=>{const n=volItems(v.k).length;
+      g+='<button class="vol" onclick="go(\'v/'+v.k+'\')" '+(n?'':'style="opacity:.45"')+'><span class="no">'+esc(v.no)+'</span><span class="nm">'+esc(v.n)+'</span><span class="ct">'+n+'項</span></button>'});
+    g+='</div>';
+  });
+  document.getElementById("main").innerHTML=g;
+  window.scrollTo(0,0);
+}
+
+function chapsOf(k){
+  const items=volItems(k),order=[],by={};
+  const so=SRCS.map(s=>s.k);
+  items.forEach(q=>{if(!by[q.c]){by[q.c]=[];order.push(q.c)}by[q.c].push(q)});
+  /* 章の中は出典ごとにまとめる（同じ本の記述が続くように） */
+  order.forEach(c=>by[c]=by[c].map((q,i)=>[q,i]).sort((a,b)=>(so.indexOf(a[0].src)-so.indexOf(b[0].src))||(a[1]-b[1])).map(x=>x[0]));
+  return{order,by,n:items.length};
+}
+function showVol(k,jump){
+  const v=VOLS.find(x=>x.k===k);if(!v){showHome();return}
+  curVol=k;HL=[];
+  const{order,by,n}=chapsOf(k);
+  setCrumb('<a href="#">目次</a> › <b>'+esc(volName(v))+'</b>'+(P.src!=="all"?'　（'+esc(SRCSHORT[P.src])+'のみ）':'')+(P.weak?'　（苦手のみ）':''));
+  let g='<div class="voltitle"><small>'+esc(v.src?"":"巻の")+esc(v.no)+'</small>'+esc(v.n)+'</div>';
+  g+='<div class="chaps chips">'+order.map((c,i)=>'<button class="chip" onclick="jumpChap('+i+')">'+esc(CATS[c]||c)+'<span class="c">'+by[c].length+'</span></button>').join("")+'</div>';
+  if(SUMS[k]&&P.src==="all"&&!P.weak)g+='<div class="chips" style="margin-top:6px"><button class="chip" onclick="go(\'s/'+k+'\')" style="border-color:var(--acc2);color:var(--acc2)">この巻のまとめ表を読む</button></div>';
+  if(!n)g+='<div class="empty">この条件で読める項目はありません。</div>';
+  order.forEach((c,i)=>{
+    g+='<section class="chap" id="ch-'+i+'"><div class="chaph">'+esc(CATS[c]||c)+'<span class="n">'+by[c].length+'項</span></div>';
+    let last=null;
+    by[c].forEach(q=>{if(q.src!==last){const s=SRCS.find(x=>x.k===q.src);g+='<div class="srch">'+esc(s?s.n:q.src)+'より</div>';last=q.src}g+=itemHTML(q)});
+    g+='</section>';
+  });
+  const ready=VOLS.filter(x=>x.ready),ix=ready.findIndex(x=>x.k===k),pv=ready[ix-1],nx=ready[ix+1];
+  g+='<div class="nav2">'+(pv?'<button onclick="go(\'v/'+pv.k+'\')"><small>前の巻</small>'+esc(volName(pv))+'</button>':'<span style="flex:1"></span>')+
+     (nx?'<button onclick="go(\'v/'+nx.k+'\')" style="text-align:right"><small>次の巻</small>'+esc(volName(nx))+'</button>':'<span style="flex:1"></span>')+'</div>';
+  document.getElementById("main").innerHTML=g;
+  if(jump){const el=document.getElementById("i-"+jump);
+    if(el){requestAnimationFrame(()=>{el.scrollIntoView({block:"start"});el.classList.add("flash")});return}}
+  window.scrollTo(0,0);
+}
+function jumpChap(i){closeSheet();const el=document.getElementById("ch-"+i);if(el)el.scrollIntoView({block:"start"})}
+
+function showSum(k,term){
+  curVol=null;HL=term?term.split(/[\s　]+/).filter(Boolean):[];
+  const sp=SUMPAGES.find(x=>x[0]===k),v=VOLS.find(x=>x.k===k);
+  const title=sp?sp[1]:(v?volName(v)+" ― まとめ表":"まとめ");
+  setCrumb('<a href="#">目次</a> › '+(v?'<a href="#v/'+k+'">'+esc(volName(v))+'</a> › ':'')+'<b>まとめ表</b>');
+  let g='<div class="voltitle"><small>まとめ表</small>'+esc(title)+'</div>';
+  g+=(SUMS[k]||[]).join("")||'<div class="empty">まとめ表はありません。</div>';
+  if(v)g+='<div class="nav2"><button onclick="go(\'v/'+k+'\')"><small>本文へ</small>'+esc(volName(v))+'</button></div>';
+  const m=document.getElementById("main");m.innerHTML=g;
+  m.querySelectorAll(".ccsbody table").forEach(t=>{const w=document.createElement("div");w.className="tblwrap";t.parentNode.insertBefore(w,t);w.appendChild(t)});
+  window.scrollTo(0,0);
+  if(HL.length){const ws=HL.map(norm);let first=null;
+    m.querySelectorAll(".kv,details").forEach(el=>{if(ws.every(w=>norm(el.textContent).includes(w))){if(el.tagName==="DETAILS")el.open=true;
+      el.querySelectorAll(".v,.exp,.ccsbody p,.ccsbody li,.ccsbody td,summary,.k").forEach(x=>{if(!x.querySelector("p,li,td,table")&&ws.some(w=>norm(x.textContent).includes(w)))x.innerHTML=hlx(x.textContent)});
+      if(!first)first=el}});
+    const mk=m.querySelector("mark")||first;if(mk)requestAnimationFrame(()=>{mk.scrollIntoView({block:"center"})});}
+}
+
+function showBm(){
+  curVol=null;HL=[];
+  setCrumb('<a href="#">目次</a> › <b>しおり</b>');
+  const items=P.bm.map(id=>BYID[id]).filter(Boolean);
+  let g='<div class="voltitle"><small>しおり</small>あとで読み返す</div>';
+  if(!items.length)g+='<div class="empty">☆を押した項目がここに集まります。</div>';
+  items.forEach(q=>{const v=VOLS.find(x=>x.k===q.bk);
+    g+='<div class="srch"><a href="#v/'+q.bk+'/'+q.id+'">'+esc(v?volName(v):"")+' › '+esc(CATS[q.c]||"")+'</a></div>'+itemHTML(q)});
+  document.getElementById("main").innerHTML=g;window.scrollTo(0,0);
+}
+
+/* ─── 検索：空白で区切ると AND。まとめ表も一緒に引く ─── */
+let sT=null;
+const qi=document.getElementById("q");
+qi.addEventListener("input",()=>{document.getElementById("sbox").classList.toggle("has",!!qi.value);clearTimeout(sT);sT=setTimeout(()=>{
+  if(qi.value.trim()){if(location.hash&&location.hash!=="#"){history.replaceState(null,"","#")}showSearch(qi.value.trim());renderSide()}else route()},180)});
+qi.addEventListener("keydown",e=>{if(e.key==="Enter")qi.blur()});
+function clearQ(){qi.value="";document.getElementById("sbox").classList.remove("has");route()}
+function focusQ(){window.scrollTo(0,0);qi.focus()}
+function showSearch(raw){
+  curVol=null;
+  const words=norm(raw).split(/[\s　]+/).filter(Boolean);HL=raw.split(/[\s　]+/).filter(Boolean);
+  setCrumb('<a href="#" onclick="clearQ();return false">目次</a> › <b>「'+esc(raw)+'」</b>');
+  const hits=Q.filter(q=>srcOk(q)&&words.every(w=>q._s.includes(w)));
+  /* 問い・答えに出てくるものを先に */
+  const sc=q=>{const t=norm(q.q+" "+q.o[q.a]);return words.reduce((a,w)=>a+(t.includes(w)?2:0),0)+(norm(CATS[q.c]).includes(words[0])?1:0)};
+  hits.sort((a,b)=>sc(b)-sc(a));
+  /* まとめ表 */
+  const refs=[];
+  Object.keys(SUMS).forEach(k=>SUMS[k].forEach(h=>{const d=document.createElement("div");d.innerHTML=h;
+    d.querySelectorAll(".kv,details").forEach(el=>{const t=norm(el.textContent);if(words.every(w=>t.includes(w))){
+      const head=el.matches(".kv")?(el.querySelector(".k")||{}).textContent:(el.querySelector("summary")||{}).textContent;
+      let body=el.matches(".kv")?(el.querySelector(".v")||{}).textContent:"";
+      if(!body){const ps=[...el.querySelectorAll("p,li,tr")].filter(x=>words.every(w=>norm(x.textContent).includes(w)));
+        body=(ps.length?ps.slice(0,3).map(x=>x.textContent.trim()).join(" ／ "):(el.querySelector(".exp,.ccsbody")||{}).textContent)||""}
+      refs.push({k,kv:el.matches(".kv"),h:(head||"").trim(),b:body.trim().slice(0,220),t:((d.querySelector(".scrolltitle")||{}).textContent||"").trim()})}})}));
+  let g='<div class="rcount">「'+esc(raw)+'」 ― 本文 '+hits.length+'項'+(refs.length?'・まとめ表 '+refs.length+'件':'')+(P.src!=="all"?'（'+esc(SRCSHORT[P.src])+'のみ）':'')+'</div>';
+  if(!hits.length&&!refs.length)g+='<div class="empty">見つかりませんでした。言い方を変えるか、略語・カタカナ・漢字を変えてみてください。</div>';
+  const refHTML=r=>'<button class="hit" onclick="openRef(\''+r.k+'\')"><div class="q">'+hlx(r.h)+'</div><div class="e">'+hlx(r.b)+'</div><div class="w">まとめ表 ／ '+esc(r.t)+'</div></button>';
+  const kvs=refs.filter(r=>r.kv),dts=refs.filter(r=>!r.kv);
+  kvs.slice(0,4).forEach(r=>g+=refHTML(r));
+  hits.slice(0,80).forEach(q=>{const v=VOLS.find(x=>x.k===q.bk);
+    g+='<button class="hit" onclick="openHit(\''+q.id+'\')">'+(q.v?'<div class="e" style="-webkit-line-clamp:1">症例：'+hlx(q.v)+'</div>':'')+'<div class="q">'+hlx(qText(q))+'</div><div class="a">→ '+hlx(q.o[q.a])+'</div><div class="e">'+hlx(q.e)+'</div><div class="w">'+esc(v?volName(v):"")+' › '+esc(CATS[q.c]||"")+'　'+esc(SRCSHORT[q.src]||"")+(q.r?' '+esc(q.r):'')+'</div></button>'});
+  if(hits.length>80)g+='<div class="rcount">ほか'+(hits.length-80)+'項。言葉を足すと絞れます（空白で区切る）。</div>';
+  if(dts.length){g+='<div class="rcount">まとめ表の中にも '+dts.length+'件</div>';dts.slice(0,8).forEach(r=>g+=refHTML(r))}
+  document.getElementById("main").innerHTML=g;window.scrollTo(0,0);
+}
+function openRef(k){const t=qi.value.trim();qi.value="";document.getElementById("sbox").classList.remove("has");go("s/"+k+"/"+encodeURIComponent(t))}
+function openHit(id){const q=BYID[id];qi.value="";document.getElementById("sbox").classList.remove("has");
+  if(P.weak&&!isWeak(id)){P.weak=false;saveP()}
+  if(!srcOk(q)){P.src="all";saveP()}
+  go("v/"+q.bk+"/"+id)}
+
+/* ─── しおり・続きから ─── */
+function toggleBm(id,el){const i=P.bm.indexOf(id);if(i<0)P.bm.unshift(id);else P.bm.splice(i,1);saveP();
+  const on=i<0;el.classList.toggle("on",on);el.textContent=on?"★":"☆"}
+let lastT=null;
+window.addEventListener("scroll",()=>{if(!curVol)return;clearTimeout(lastT);lastT=setTimeout(()=>{
+  const top=(document.getElementById("bar").offsetHeight||60)+40;
+  const its=document.querySelectorAll(".it");let cur=null;
+  for(const el of its){const r=el.getBoundingClientRect();if(r.bottom>top){cur=el;break}}
+  if(cur){const id=cur.id.slice(2);if(P.last!==id){P.last=id;saveP()}
+    const q=BYID[id],v=VOLS.find(x=>x.k===q.bk);
+    setCrumb('<a href="#">目次</a> › '+esc(v?volName(v):"")+' › <b>'+esc(CATS[q.c]||"")+'</b>');}
+},250)},{passive:true});
+
+/* ─── 目次（PCは左、スマホは下から） ─── */
+function tocHTML(){
+  if(curVol){const v=VOLS.find(x=>x.k===curVol),{order,by}=chapsOf(curVol);
+    return '<h4>'+esc(volName(v))+'</h4><div class="tocl">'+order.map((c,i)=>'<button onclick="jumpChap('+i+')">'+esc(CATS[c]||c)+'<span class="n">'+by[c].length+'</span></button>').join("")+'</div>'+
+      '<h4>ほかの巻</h4>'+volList();}
+  return volList();
+}
+function volList(){
+  return GROUPS.map(G=>'<h4>'+esc(G.n)+'</h4><div class="tocl">'+VOLS.filter(v=>v.ready&&G.f(v)).map(v=>'<button class="'+(v.k===curVol?"cur":"")+'" onclick="go(\'v/'+v.k+'\')">'+esc(v.no)+'　'+esc(v.n)+'</button>').join("")+'</div>').join("");
+}
+function renderSide(){document.getElementById("side").innerHTML=tocHTML()}
+function openToc(){const p=document.getElementById("sheetpn");p.innerHTML='<h3>'+(curVol?"この巻の章":"巻を選ぶ")+'</h3>'+tocHTML();p.querySelectorAll("h4").forEach(h=>{h.style.cssText="font-size:12px;color:var(--sub);letter-spacing:.12em;margin:14px 2px 4px"});document.getElementById("sheet").classList.add("on")}
+function closeSheet(){document.getElementById("sheet").classList.remove("on")}
+function openSet(){
+  const p=document.getElementById("sheetpn");
+  p.innerHTML='<h3>表示</h3>'+
+   '<div class="row">文字の大きさ<div class="seg">'+[14,16,18,20].map(n=>'<button class="'+(P.fs===n?"on":"")+'" onclick="setFs('+n+')">'+({14:"小",16:"中",18:"大",20:"特大"})[n]+'</button>').join("")+'</div></div>'+
+   '<div class="row">色<div class="seg"><button class="'+(P.th==="light"?"on":"")+'" onclick="setTh(\'light\')">白</button><button class="'+(P.th==="dark"?"on":"")+'" onclick="setTh(\'dark\')">夜</button></div></div>'+
+   '<div class="row">修行巻物で解く<a href="./">巻物をひらく →</a></div>'+
+   '<div class="row" style="border:0;color:var(--sub);font-size:.8em">巻物に問題が増えると、この読本にも自動で載ります。「苦手」は巻物で間違えたことがある項目です。</div>';
+  document.getElementById("sheet").classList.add("on");
+}
+function setFs(n){P.fs=n;saveP();document.documentElement.style.setProperty("--fs",n+"px");openSet();measureBar()}
+function setTh(t){P.th=t;saveP();document.documentElement.setAttribute("data-th",t);openSet()}
+window.addEventListener("resize",measureBar);
+measureBar();
+boot();
+</script>
+<script src="/Academylab/s.js"></script>
+</body>
