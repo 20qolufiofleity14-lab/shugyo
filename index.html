@@ -434,6 +434,107 @@ details[open] summary::before{content:"▼ ";color:var(--acc2)}
 .stats b{display:block;font-family:var(--disp);font-size:23px;color:var(--acc);font-weight:600;line-height:1.2}
 .stats small{font-size:10.5px;color:var(--dim);letter-spacing:.1em}
 .note{font-size:11.5px;color:var(--dim);line-height:1.8;margin-top:14px}
+/* ═══════════ UI刷新（2026-12）═══════════
+   スマホは今の見た目のまま細部だけ整え、横幅1000px以上（PC）では
+   左に段位とタブ、右に本文。演習は「問題｜解説」の左右2列にする */
+.nowrange{font-size:12px;color:var(--dim);margin-top:6px;letter-spacing:.04em}
+.nowrange b{color:var(--acc2);font-weight:600}
+.keyhint,.qwait{display:none}
+kbd{font-family:var(--gothic);font-size:11px;padding:1px 6px;border-radius:4px;
+  border:1px solid var(--edge);border-bottom-width:2px;color:var(--ink);background:rgba(255,255,255,.05)}
+.qtrack{height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:-2px 0 12px}
+.qtrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s ease}
+.vans{display:none}
+.va{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.65;padding:7px 10px;border-radius:4px;margin-bottom:7px}
+.va span{flex:none;font-family:var(--mincho);font-size:11.5px;letter-spacing:.06em;width:6.2em}
+.va.ok{background:rgba(127,183,159,.1);border-left:2px solid var(--byakuroku)}
+.va.ok span{color:var(--byakuroku)}
+.va.ng{background:rgba(196,69,58,.1);border-left:2px solid var(--shu)}
+.va.ng span{color:var(--shu-lt)}
+/* スマホでアカデミーに戻るボタンが段位ゲージに重ならないように */
+@media (max-width:999px){
+  header{padding-top:52px}
+  /* 解説が長くても「次の問へ」を親指の届く位置に残す */
+  #nextBtn{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:5;
+    box-shadow:0 -10px 24px rgba(12,20,36,.65),0 4px 14px rgba(0,0,0,.4)}
+}
+
+@media (min-width:1000px){
+  body{padding-bottom:28px;font-size:15.5px}
+  .wrap{max-width:1360px;padding:0 28px 0 268px}
+  /* 左の帯：表題・段位・タブ */
+  header{position:fixed;left:0;top:0;width:240px;z-index:31;padding:66px 20px 0;text-align:left}
+  header .kanmuri{margin-left:0;letter-spacing:.3em}
+  header h1{font-size:24px}
+  header .subtitle{letter-spacing:.06em;line-height:1.5}
+  nav{top:0;bottom:0;right:auto;width:240px;flex-direction:column;justify-content:flex-start;
+    padding:262px 14px 20px;border-top:0;border-right:1px solid var(--edge)}
+  nav button{flex:none;text-align:left;padding:12px 16px;border-radius:10px;font-size:15px;letter-spacing:.1em}
+  nav button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+  nav button.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+  nav button.on::after{display:none}
+  .view{padding-top:22px}
+
+  /* 演習ホーム：左に「始める」、右に出典・分野 */
+  #home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  #home>.todaycard{grid-column:1;grid-row:1;margin-top:0}
+  #home>.startcard{grid-column:1;grid-row:2}
+  #home>.halfrow{grid-column:1;grid-row:3}
+  #home>.pickcard{grid-column:2;grid-row:1/span 3;margin-top:0}
+  .keyhint{display:block;font-size:11.5px;color:var(--dim);margin-top:12px;line-height:2}
+  .btn:hover:not([disabled]){filter:brightness(1.15)}
+  .chip:hover:not(.soon){border-color:var(--acc)}
+
+  /* 演習：問題｜解説 */
+  .quizcard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:28px;padding:22px 26px 26px;margin-top:0}
+  .quizcard>.qmeta,.quizcard>.qtrack{grid-column:1/-1}
+  .qleft{grid-column:1;position:sticky;top:22px;align-self:start}
+  .qright #nextBtn{position:sticky;bottom:18px;z-index:5;box-shadow:0 -12px 26px rgba(20,31,53,.85)}
+  .qright{grid-column:2;border-left:1px dashed var(--line);padding-left:26px;align-self:stretch}
+  .qtext{font-size:20px;line-height:1.9;margin-top:6px}
+  .vignette{font-size:15.5px}
+  .choice{font-size:15.5px;padding:14px 15px}
+  .choice:hover:not([disabled]){border-color:var(--kindei);background:rgba(201,162,39,.08)}
+  .choice .mark::after{content:attr(data-k);display:block;font-family:var(--gothic);font-size:10px;color:var(--gofun-dim);margin-top:2px}
+  .qwait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;min-height:260px;
+    color:var(--gofun-dim);font-family:var(--mincho);letter-spacing:.12em;text-align:center}
+  .qwait-k{font-family:var(--gothic);font-size:12px;letter-spacing:.04em}
+  .verdict{margin-top:0;padding-top:4px;border-top:0}
+  .vhead{font-size:19px}
+  .vans{display:block;margin:4px 0 12px}
+  .exp{font-size:15.5px;line-height:1.95}
+  .ref{font-size:12px}
+  #result{max-width:720px}
+
+  /* 巻物：左に分野の索引、右に本文 */
+  #v-scroll.on{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:20px;align-items:start}
+  #v-scroll>.idxcard{grid-column:1;grid-row:1/span 400;position:sticky;top:22px;margin-top:0;
+    max-height:calc(100vh - 44px);overflow:auto}
+  #v-scroll>.srchcard{grid-column:2;margin-top:0}
+  #v-scroll>.fuda[data-sec]{grid-column:2}
+  #secchips{flex-direction:column;flex-wrap:nowrap;gap:4px}
+  #secchips .chip{text-align:left;border-radius:8px;border-color:transparent;background:none;padding:8px 12px}
+  #secchips .chip.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}
+  #secchips .chip:hover{background:rgba(255,255,255,.05)}
+  #v-scroll svg{max-width:560px;margin:0 auto}
+  .scrolltitle{font-size:19px}
+  .kv{font-size:15px}
+  .kv .k{width:150px}
+  .ccsbody{font-size:14.5px}
+  .ccsbody table{font-size:13.5px}
+  .hit .hq{font-size:15.5px}.hit .ha,.hit .he{font-size:14px}
+
+  /* Profile・ガチャ：札を2列に */
+  #v-self.on,#v-rew.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  #v-self>.fuda:first-child,#v-rew>.fuda:first-child{grid-column:1/-1;margin-top:0}
+  #v-self>.fuda[data-psec="data"]{grid-column:1/-1}
+}
+/* タッチだけの端末（iPadなど）ではキーボードの案内を出さない */
+@media (hover:none){ .keyhint,.qwait-k{display:none!important} .choice .mark::after{content:none} }
+@media (min-width:1000px) and (max-height:760px){
+  header{padding-top:58px}
+  nav{padding-top:250px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -471,14 +572,9 @@ details[open] summary::before{content:"▼ ";color:var(--acc2)}
       <div class="tquote" id="tQuote"></div>
       <div class="tby" id="tBy"></div>
     </div>
-    <div class="fuda">
-      <div class="eyebrow">出典を選ぶ</div>
-      <div class="volchips" id="srcchips"></div>
-      <div class="eyebrow" style="margin-top:15px">分野を選ぶ</div>
-      <div class="volchips" id="volchips"></div>
-    </div>
-    <div class="fuda">
+    <div class="fuda startcard">
       <div class="eyebrow">きょうの修行</div>
+      <div class="nowrange" id="nowRange"></div>
       <div class="tally">
         <span>復習の刻 <b id="dueN">0</b></span>
         <span>未見の問 <b id="newN">0</b></span>
@@ -501,6 +597,13 @@ details[open] summary::before{content:"▼ ";color:var(--acc2)}
         <div class="volchips" id="modechips"></div>
         <div class="note" id="modeNote" style="margin-top:7px"></div>
       </div>
+      <div class="keyhint">キーボード：<kbd>1</kbd>〜<kbd>4</kbd> で選ぶ　<kbd>Enter</kbd> で次へ　<kbd>L</kbd> まぐれ申告　<kbd>Esc</kbd> 中断</div>
+    </div>
+    <div class="fuda pickcard">
+      <div class="eyebrow">出典を選ぶ</div>
+      <div class="volchips" id="srcchips"></div>
+      <div class="eyebrow" style="margin-top:15px">分野を選ぶ</div>
+      <div class="volchips" id="volchips"></div>
     </div>
     <div class="halfrow">
       <div class="fuda datacard">
@@ -522,21 +625,31 @@ details[open] summary::before{content:"▼ ";color:var(--acc2)}
   </div>
 
   <div id="quiz" style="display:none">
-    <div class="fuda">
+    <div class="fuda quizcard">
       <div class="qmeta">
         <span class="qbadge" id="qcat">―</span>
         <span><span id="qprog">1 / 5</span><button class="quit" onclick="abortSession()">中断</button></span>
       </div>
-      <div id="qvig" class="vignette" style="display:none"></div>
-      <div class="qtext" id="qtext"></div>
-      <div class="choices" id="qchoices"></div>
-      <div class="verdict" id="verdict" style="display:none">
-        <div class="vhead" id="vhead"></div>
-        <div class="exp" id="vexp"></div>
-        <div class="ref" id="vref"></div>
+      <div class="qtrack"><i id="qtrack"></i></div>
+      <div class="qpane qleft">
+        <div id="qvig" class="vignette" style="display:none"></div>
+        <div class="qtext" id="qtext"></div>
+        <div class="choices" id="qchoices"></div>
       </div>
-      <button class="btn luck" id="luckBtn" style="display:none" onclick="markLuck()">まぐれ当たり ― 明日また出す</button>
-      <button class="btn" id="nextBtn" style="display:none" onclick="next()">次の問へ</button>
+      <div class="qpane qright">
+        <div class="qwait" id="qwait">
+          <div class="qwait-t">選ぶと、ここに解説が出ます</div>
+          <div class="qwait-k"><kbd>1</kbd>〜<kbd>4</kbd> で選択　<kbd>Enter</kbd> で次へ</div>
+        </div>
+        <div class="verdict" id="verdict" style="display:none">
+          <div class="vhead" id="vhead"></div>
+          <div class="vans" id="vans"></div>
+          <div class="exp" id="vexp"></div>
+          <div class="ref" id="vref"></div>
+        </div>
+        <button class="btn luck" id="luckBtn" style="display:none" onclick="markLuck()">まぐれ当たり ― 明日また出す</button>
+        <button class="btn" id="nextBtn" style="display:none" onclick="next()">次の問へ</button>
+      </div>
     </div>
   </div>
 
@@ -553,13 +666,13 @@ details[open] summary::before{content:"▼ ";color:var(--acc2)}
 
 <!-- ══ 巻物 ══ -->
 <section class="view" id="v-scroll">
-  <div class="fuda">
+  <div class="fuda srchcard">
     <div class="eyebrow" id="srchLabel">SEARCH</div>
     <input id="srch" type="search" placeholder="疾患名・数値・薬剤名など" oninput="doSearch()" autocomplete="off">
     <div id="srchOut"></div>
   </div>
 
-  <div class="fuda">
+  <div class="fuda idxcard">
     <div class="eyebrow">INDEX ― 分野で開く</div>
     <div class="volchips" id="secchips"></div>
   </div>
@@ -2770,7 +2883,6 @@ details[open] summary::before{content:"▼ ";color:var(--acc2)}
       <div class="kv"><div class="k">CED &gt;4,000 mg/㎡</div><div class="v">不妊ハイリスク（主に男性のデータ。女子は閾値未確定）<br><span style="opacity:.65;font-size:11px">Green DM ら 2014／Pittsburgh FPP</span></div></div>
       <div class="kv"><div class="k">CED = CPM×1 ＋ IFO×0.244 ＋ PCZ×0.857 ＋ L-PAM×40 ＋ TEPA×50 ＋ BU×8.823 ＋ BCNU×15 ＋ CCNU×16</div><div class="v">アルキル化剤だけを足す。白金製剤・抗体薬は入らない<br><span style="opacity:.65;font-size:11px">Green DM ら 2014</span></div></div>
       <div class="kv"><div class="k">CBDCA ≥2,000 mg/㎡、CDDP ≥500 mg/㎡</div><div class="v">不妊と関連（CEDとは別に見る）<br><span style="opacity:.65;font-size:11px">Pittsburgh FPP（Lambertini 2016ほか）</span></div></div>
-  </div>
   </div>
 </section>
 
@@ -7484,6 +7596,8 @@ function renderHome(){
   const cv=VOLS.find(v=>v.k===S.vol), cs=SRCS.find(v=>v.k===S.src);
   document.getElementById("nowVol").textContent =
     (cs?cs.n+"　／　":"") + (cv ? cv.n : "全分野");
+  const nr=document.getElementById("nowRange");
+  if(nr)nr.innerHTML='範囲　<b>'+esc(cs?cs.n:"すべての本")+'</b>　／　<b>'+esc(cv?cv.n:"全分野")+'</b>';
   const now=Date.now();
   let due=0,nw=0;
   pool().forEach(q=>{const c=S.cards[q.id];if(!c)nw++;else if(c.due<=now)due++;});
@@ -8159,6 +8273,9 @@ function show(){
   const q=BYID[sess[pos]];
   document.getElementById("qcat").textContent=CATS[q.c];
   document.getElementById("qprog").textContent=(pos+1)+" / "+sess.length;
+  document.getElementById("qtrack").style.width=(pos/sess.length*100)+"%";
+  document.getElementById("qwait").style.display="";
+  document.getElementById("vans").innerHTML="";
   const v=document.getElementById("qvig");
   if(q.v){v.textContent=q.v;v.style.display="block"}else{v.style.display="none"}
   document.getElementById("qtext").textContent=q.q;
@@ -8168,7 +8285,7 @@ function show(){
   order.forEach((orig,slot)=>{
     const b=document.createElement("button");
     b.className="choice";
-    b.innerHTML='<span class="mark">'+marks[slot]+'</span><span>'+q.o[orig]+'</span>';
+    b.innerHTML='<span class="mark" data-k="'+(slot+1)+'">'+marks[slot]+'</span><span>'+q.o[orig]+'</span>';
     b.onclick=()=>answer(orig);
     box.appendChild(b);
   });
@@ -8211,6 +8328,12 @@ function answer(pick){
   document.getElementById("vhead").className="vhead "+(right?"ok":"ng");
   document.getElementById("vhead").innerHTML=(right?"正":"否")+'<span class="xpgain">+'+xp+'</span>';
   document.getElementById("vexp").textContent=q.e;
+  /* 横並び（PC）では選択肢と解説が離れるので、正解と自分の答えを解説の頭にも置く */
+  document.getElementById("vans").innerHTML=
+    '<div class="va ok"><span>正解</span><div>'+q.o[q.a]+'</div></div>'+
+    (right?'':'<div class="va ng"><span>選んだ答え</span><div>'+q.o[pick]+'</div></div>');
+  document.getElementById("qwait").style.display="none";
+  document.getElementById("qtrack").style.width=((pos+1)/sess.length*100)+"%";
   document.getElementById("vref").textContent="出典　"+q.r+(right?"　次は"+["明日","明日","3日後","7日後","3週間後"][c.box]:"　明日また来る");
   document.getElementById("verdict").style.display="block";
   const lb=document.getElementById("luckBtn");
@@ -8222,7 +8345,7 @@ function answer(pick){
   /* 長い問題では解説と「次の問へ」が画面の外に出る。収まらないときだけ送る */
   requestAnimationFrame(()=>{requestAnimationFrame(()=>{
     const v=document.getElementById("verdict"), n=document.getElementById("nextBtn");
-    if(v&&n&&n.getBoundingClientRect().bottom>window.innerHeight-60){
+    if(v&&n&&!isWide()&&n.getBoundingClientRect().bottom>window.innerHeight-60){
       v.scrollIntoView({block:"start",behavior:"smooth"});
     }
   })});
@@ -8287,6 +8410,28 @@ function levelCheck(){
   }
   moonTick(true);
 }
+/* PC幅（2列表示）かどうか。CSS の @media(min-width:1000px) と揃える */
+function isWide(){return window.matchMedia("(min-width:1000px)").matches}
+/* キーボード操作（PC向け）。1〜4で選ぶ、Enter／Space／→で次へ、Lでまぐれ申告、Escで中断 */
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+  const quiz=document.getElementById("quiz");
+  if(!quiz||quiz.style.display==="none"||!document.getElementById("v-drill").classList.contains("on"))return;
+  const k=e.key;
+  if(!answered&&/^[1-4]$/.test(k)){
+    const b=document.querySelectorAll("#qchoices .choice")[+k-1];
+    if(b){e.preventDefault();b.click();}
+  }else if(answered&&(k==="Enter"||k===" "||k==="ArrowRight")){
+    e.preventDefault();next();
+  }else if(answered&&(k==="l"||k==="L")){
+    const lb=document.getElementById("luckBtn");
+    if(lb.style.display!=="none"&&!lb.disabled){e.preventDefault();markLuck();}
+  }else if(k==="Escape"){
+    e.preventDefault();abortSession();
+  }
+});
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}
 function exportRec(){
   const ta=document.getElementById("recBox");
