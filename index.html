@@ -800,10 +800,6 @@ html[data-theme="c"] .qright #nextBtn{background:linear-gradient(135deg,#5EEAD4,
       <div class="fuda datacard">
         <div class="eyebrow">DATA</div>
         <div class="note" id="syncAge" style="margin-top:6px"></div>
-        <div style="margin-top:9px">
-          <button class="btn" onclick="quickExport()">書き出す</button>
-          <button class="btn ghost" onclick="quickImport()">読み込む</button>
-        </div>
         <div class="note" id="syncMsg" style="margin-top:8px"></div>
       </div>
       <div class="fuda todaystat">
@@ -3205,20 +3201,11 @@ html[data-theme="c"] .qright #nextBtn{background:linear-gradient(135deg,#5EEAD4,
     <div class="seals" id="sealbox"></div>
   </div>
   <div class="fuda" data-psec="data">
-    <div class="note">記録はこの端末のブラウザに保存される。ファイルを別の端末へ渡すと記録は付いてこない。</div>
+    <div class="note">記録はこの端末のブラウザに保存され、自動同期がオンならPC・スマホでそろう。</div>
     <button class="btn ghost" onclick="wipe()">記録を白紙に戻す</button>
   </div>
 
-  <div class="fuda" data-psec="data">
-    <div class="eyebrow">記録の持ち出し</div>
-    <div class="note" id="saveState" style="margin-top:6px">保存先を確認中…</div>
-    <div class="note" style="margin-top:6px">端末やアプリを移るとき、記録はついてこない。ここで書き出して、移った先で読み込む。</div>
-    <button class="btn" onclick="exportRec()">① 記録を書き出す</button>
-    <textarea id="recBox" placeholder="ここに書き出した文字列が出る。移った先ではここに貼りつけて読み込む。"></textarea>
-    <button class="btn" id="copyBtn" onclick="copyRec()" style="display:none">② コピーする</button>
-    <button class="btn ghost" onclick="importRec()">貼りつけた記録を読み込む</button>
-    <div class="note" id="recMsg" style="margin-top:8px"></div>
-  </div>
+
 </section>
 </div>
 
@@ -8867,10 +8854,7 @@ function renderTodayStat(){
 }
 function renderSyncAge(){
   const el=document.getElementById("syncAge"); if(!el)return;
-  if(!H.lastSync){el.textContent="まだ書き出していない。端末を移るときはここから。";return}
-  const d=Math.round((new Date(todayISO())-new Date(H.lastSync))/86400000);
-  el.textContent = d<=0 ? "きょう書き出し済み。" : "最後に書き出してから "+d+" 日。";
-  el.style.color = d>=7 ? "var(--shu-lt)" : "";
+  el.textContent=(function(){try{var c=JSON.parse(localStorage.getItem("sync_cfg")||"null"),m=JSON.parse(localStorage.getItem("sync_meta")||"{}");if(!c||!c.token)return "この端末は自動同期がオフ。アカデミーの設定でトークンを入れるとPC・スマホの記録がそろう。";if(!m.at)return "自動同期：オン";var s=Math.round((Date.now()-m.at)/1000);return "自動同期：オン（最後にそろえたのは"+(s<60?"たった今":s<3600?Math.floor(s/60)+"分前":s<86400?Math.floor(s/3600)+"時間前":Math.floor(s/86400)+"日前")+"）";}catch(e){return "";}})();
 }
 function copyRec(){
   const ta=document.getElementById("recBox");
